@@ -4,7 +4,9 @@
 
 InvisMail lets a client create a temporary inbox, receive messages through a local SMTP service, and retrieve them through an authenticated REST API. Email ingestion and message processing are decoupled using Redis Streams. PostgreSQL stores inbox and message metadata, while the local filesystem stores raw email spool files and attachment contents.
 
-> **Project status:** Backend implementation for local development and testing. This repository contains the API, SMTP adapter, optional Mailgun inbound adapter, background workers, database migrations, tests, and Docker Compose configuration for the whole stack. It does not include a frontend application. Direct public-domain SMTP deployment remains operator-managed.
+> **Project status:** Backend implementation for local development and testing. This repository contains the API, SMTP adapter, optional Mailgun inbound adapter, background workers, database migrations, tests, and Docker Compose configuration for the whole stack, plus a React frontend client in `frontend/`. Direct public-domain SMTP deployment remains operator-managed.
+
+![InvisMail web interface — disposable inbox with message reading pane (dark mode)](image.png)
 
 ---
 
@@ -679,6 +681,16 @@ Set `MAILGUN_WEBHOOK_SIGNING_KEY` in the root `.env` file. Never commit this sec
 ## Frontend
 
 The React + TypeScript + Vite client is located in `frontend/`. See [frontend/README.md](frontend/README.md) for installation, local development, production build, and API integration details.
+
+### Web interface
+
+Reading a message with its attachments:
+
+![Message reading pane with attachment download (dark mode)](docs/screenshots/message-attachments.png)
+
+Responsive mobile layout:
+
+![Mobile message view (dark mode)](docs/screenshots/mobile-view.png)
 
 Quick start from the repository root:
 
